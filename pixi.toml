@@ -1,0 +1,37 @@
+# reBot Arm B601 (follower) + reBot Arm 102 (leader) with LeRobot.
+# Docs: https://huggingface.co/docs/lerobot/en/rebot_b601
+[workspace]
+name = "rebot_teleop"
+version = "0.1.0"
+description = "reBot B601 teleoperation / recording with LeRobot"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# rerun-sdk only ships manylinux_2_31 wheels.
+[system-requirements]
+libc = "2.31"
+
+# Preload the env's libstdc++ so torchcodec can load the env's ffmpeg.
+[activation.env]
+LD_PRELOAD = "$CONDA_PREFIX/lib/libstdc++.so.6"
+
+[dependencies]
+python = "3.12.*"
+ffmpeg = ">=7.0,<8"      # torchcodec supports ffmpeg 4-7 only
+packaging = "<27"
+setuptools = ">=71,<85"
+pip = "*"
+
+[pypi-dependencies]
+# rebot -> motorbridge (B601 CAN motors) + motorbridge-smart-servo (Arm 102 leader)
+lerobot = { version = "==0.7.0", extras = ["rebot", "core-scripts", "training", "intelrealsense"] }
+
+[tasks]
+verify = "python -c \"import lerobot, motorbridge, motorbridge_smart_servo; print('lerobot', lerobot.__version__, '| reBot drivers OK')\""
+find-port = "lerobot-find-port"
+find-cameras = "lerobot-find-cameras"
+check-follower = "python scripts/check_follower.py"
+calibrate-follower = "bash scripts/calibrate.sh follower"
+calibrate-leader = "bash scripts/calibrate.sh leader"
+teleoperate = "bash scripts/teleoperate.sh"
+record = "bash scripts/record.sh"
