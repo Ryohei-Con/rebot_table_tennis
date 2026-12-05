@@ -7,6 +7,7 @@ exec lerobot-teleoperate \
   "${FOLLOWER_ARGS[@]}" \
   --robot.cameras="$CAMERAS" \
   "${LEADER_ARGS[@]}" \
+  --fps="$TELEOP_FPS" \
   --display_data="$DISPLAY_DATA" \
-  --display_compressed_images=true \
+  --display_compressed_images="$DISPLAY_COMPRESSED" \
   "$@"

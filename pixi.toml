@@ -31,6 +31,7 @@ verify = "python -c \"import lerobot, motorbridge, motorbridge_smart_servo; prin
 find-port = "lerobot-find-port"
 find-cameras = "lerobot-find-cameras"
 check-follower = "python scripts/check_follower.py"
+check-cameras = "python scripts/check_cameras.py"
 calibrate-follower = "bash scripts/calibrate.sh follower"
 calibrate-leader = "bash scripts/calibrate.sh leader"
 teleoperate = "bash scripts/teleoperate.sh"

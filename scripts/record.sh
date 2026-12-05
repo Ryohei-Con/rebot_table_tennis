@@ -24,5 +24,5 @@ exec lerobot-record \
   --dataset.reset_time_s="$RESET_TIME_S" \
   --dataset.push_to_hub="$PUSH_TO_HUB" \
   --display_data="$DISPLAY_DATA" \
-  --display_compressed_images=true \
+  --display_compressed_images="$DISPLAY_COMPRESSED" \
   "$@"

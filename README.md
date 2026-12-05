@@ -77,11 +77,13 @@ MOTOR_FAMILY=rs pixi run teleoperate                 # 設定の一時上書き
 ### 途中で止まる場合 (rerun 表示)
 
 `re_quota_channel ... Sender has been blocked` が出て止まるのは、rerun ビューアが
-受信しきれず制御ループが待たされているためです。表示は既定で無効にしています。
+受信しきれず制御ループが待たされているためです。この PC では、画像を非圧縮・30Hz で送ると
+安定して表示できたので、既定を `DISPLAY_DATA=true` `DISPLAY_COMPRESSED=false` `TELEOP_FPS=30` にしています
+(JPEG 圧縮すると画像が黒くなりました)。止まる場合は表示を切ってください。
 表示したい場合は、データ量を減らして試してください (JPEG 圧縮は既定で有効)。
 
 ```bash
-DISPLAY_DATA=true pixi run teleoperate --fps=30
+DISPLAY_DATA=false pixi run teleoperate
 ```
 
 止まったら、フォロワーを支えてから Ctrl+C。ビューアが残っていれば `pkill -f rerun_cli/rerun`。
